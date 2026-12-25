@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Associativity of addition on the natural numbers},
+  pdfauthor={Codex (Lean4Human staging)},pdfsubject={An exposition of a theorem in Lean 4}}
+\newtheorem{theorem}{Theorem}
+\title{Associativity of addition on the natural numbers}
+\author{Codex (Lean4Human staging)}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The sum of three natural numbers is unchanged when we move the
+parentheses without moving the summands. The proof follows the
+recursion defining addition. Increasing the last summand by one
+increases both parenthesizations by one.
+\end{abstract}
+
+\section*{Regrouping three summands}
+Consider three consecutive blocks of lengths $n$, $m$ and $k$.
+One may combine the first two blocks first or start with the last
+two. We show directly from the definition of addition why these
+choices give the same length.
+
+Write $\mathbb{N}$ for the natural numbers including zero, and write
+$S$ for the successor function. Addition is defined by recursion
+on its second argument. For all $x,y\in\mathbb{N}$ we have
+\[
+   x+0=x,\qquad x+S(y)=S(x+y).
+\]
+\begin{theorem}
+For every $n,m,k\in\mathbb{N}$,
+\[
+   (n+m)+k=n+(m+k).
+\]
+\end{theorem}
+\begin{proof}
+Fix $n$ and $m$ and use induction on $k$. At $k=0$, both
+$(n+m)+0$ and $n+(m+0)$ reduce to $n+m$.
+
+Assume the equality holds at $k$. The recursion first moves a
+successor outside the sum. Applying $S$ to the induction hypothesis
+then gives the middle equality in
+\[
+   (n+m)+S(k)
+   = S((n+m)+k)
+   = S(n+(m+k))
+   = n+(m+S(k)).
+\]
+For the last equality, use the recursion twice, first with $x=n$
+and $y=m+k$, then with $x=m$ and $y=k$. This proves the step
+and completes the induction. The argument allows either of the
+first two summands to be zero as well.
+\end{proof}
+
+\section*{The formal statement}
+The theorem and proof above follow \texttt{Nat.add\_assoc} in the
+Lean 4 library \cite[lines 166--168]{lean}. The zero case there
+holds by reduction, and \texttt{congrArg} applies the successor
+function to both sides in the recursive case. The accompanying
+\texttt{Solution.lean} uses this existing theorem directly for the
+three universally quantified natural numbers. The claim concerns
+only regrouping in a fixed order. The \href{https://github.com/lean4human-staging/L4H-20261225-090318-B75E-AdditionOfNaturalNumbersIsAssociative/blob/54b0f53421b7d8cb25a3dda16255cefcd8128492/lean/targets/proposition/Target.lean}{frozen target} states this exact equality. The submitted declaration still
+requires verification by the topic repository.
+
+\paragraph{Credit.}
+Codex prepared the exercise, Lean application and exposition for a
+staging test. No new result is claimed. The original exposition is
+licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{1}
+\bibitem{lean}
+Floris van Doorn and Leonardo de Moura (module authors),
+\emph{Init.Data.Nat.Basic}, Lean 4, v4.35.0 (2026).
+\href{https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/Nat/Basic.lean\#L166-L168}{Theorem \texttt{Nat.add\_assoc} and proof}.
+\end{thebibliography}
+\end{document}
