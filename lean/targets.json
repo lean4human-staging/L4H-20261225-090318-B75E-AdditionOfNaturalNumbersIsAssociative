@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human-staging/L4H-20261225-090318-B75E-AdditionOfNaturalNumbersIsAssociative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "5b4f343ff9bf6f877a2725f4882b57075fdcea838fa39a9d600ef2d72c7e5efa",
+      "source": {
+        "revision": "54b0f53421b7d8cb25a3dda16255cefcd8128492",
+        "path": "README.md",
+        "sha256": "17cd5cd19e68e3abf8d5972e43d8b01afa92b63054318adff5e71172ee7c6f39",
+        "authors": [
+          "Floris van Doorn",
+          "Leonardo de Moura"
+        ],
+        "locator": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean, lines 166–168, Nat.add_assoc.",
+        "prior_credit": "The module credits Floris van Doorn and Leonardo de Moura. Its theorem Nat.add_assoc proves the full statement, including zero. This entry reuses that formal proof of a classical arithmetic law and makes no priority claim."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every triple of natural numbers $n,m,k$, prove that $(n+m)+k=n+(m+k)$.",
+          "title": "Associativity of addition on the natural numbers",
+          "value": "Regrouping three summands is the first step in evaluating a longer sum in different orders of parenthesization. The formal statement isolates regrouping while keeping the order of summands fixed."
+        },
+        "zh": {
+          "statement": "证明对任意三个自然数 $n,m,k$ 都有 $(n+m)+k=n+(m+k)$。",
+          "title": "自然数加法结合律",
+          "value": "三个加数可以变换括号的位置，这是分组计算长串加法的基础。形式化命题固定加数的先后顺序，单独说明改变分组为何不影响结果。"
+        }
+      }
+    }
+  }
 }
