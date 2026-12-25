@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With k zero, the left sum reduces to n + m and the inner m + 0 on the right reduces to m. The proof leaves n and m arbitrary even at this base case and throughout the successor step.",
+      "clause": "add-assoc",
+      "conclusion": "The left expression groups n with m, then adds k. The right groups m with k, then adds that sum to n. This is the positive equality proved by Nat.add_assoc and asserted by wishpool_solution.",
+      "definitions": "The constructors of Nat include zero. Its addition has the equations x + 0 = x and x + succ y = succ (x + y). These are exactly the operations used for the sums in the exercise and the manuscript.",
+      "dependencies": "In Basic.lean lines 166–168 the zero branch is reflexivity. The recursive branch applies congrArg succ to the equality at k. On the right, reducing m + succ k and then n + succ (m + k) yields succ (n + (m + k)), exactly as required.",
+      "hypotheses": "After the three Nat binders the target goes directly to an equality. There is no antecedent that could exclude repeated summands, zero or any order of the three values.",
+      "nonvacuity": "There are no side conditions to satisfy. Taking n = m = k = 0 gives an instance with both sides zero, and taking n = 1, m = 2, k = 3 gives six on both sides.",
+      "quantifiers": "The phrase “every triple” and the Chinese “任意三个自然数” both require independent universal choices of n, m and k. The source and target bind all three universally over Nat in that order.",
+      "scope_and_credit": "The cited Lean 4 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc contains a complete proof of this exact statement. The written-result registration, proved-in-source tag and written-proof reference agree. Floris van Doorn and Leonardo de Moura are credited as module authors. The exercise and exposition reuse this proof without claiming priority.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1aa914c6d1d66e3387e58dedf291d6d3ff685cdd0b9def833ba6eb60667ed59",
+  "repository": "lean4human-staging/L4H-20261225-090318-B75E-AdditionOfNaturalNumbersIsAssociative",
+  "reviewer_operation": "site-review-yoNh2fSLnL3CgA4ojFrgLYpxi3dbDM-PlY6lQBNCZGw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole clause covers the entire assertion in the frozen README and the full type of Nat.add_assoc. The definitions paragraph fixes ordinary addition and includes zero. The three universal Nat binders and the two parenthesized sums encode those conditions and the requested equality without an extra premise. Both the direct Lean application and the manuscript's induction cover every triple. No separate subquestion or construction remains.",
+  "source_digest": "17cd5cd19e68e3abf8d5972e43d8b01afa92b63054318adff5e71172ee7c6f39",
+  "target_id": "proposition"
+}
