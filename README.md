@@ -1,3 +1,19 @@
+# Associativity of addition on the natural numbers
+
+## Original statement
+
+For every triple of natural numbers $n,m,k$, prove that $(n+m)+k=n+(m+k)$.
+
+## Source or original work
+
+Floris van Doorn and Leonardo de Moura, Lean 4 v4.35.0, Init.Data.Nat.Basic, theorem Nat.add_assoc, lines 166–168.
+
+## Definitions and assumptions
+
+The natural numbers include zero. Addition is ordinary natural number addition. The three summands are arbitrary.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
